@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escalera al Éxito + Venta Compleja · Curso integrado · FAE USACH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e1a; --card:#111827; --card2:#0f1523; --line:#1f2937;
+  --ink:#e5e7eb; --mut:#94a3b8; --acc:#2563eb; --acc2:#60a5fa;
+  --gold:#d4a63c; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444;
+  --compuerta:#7c3aed; --ejecucion:#2563eb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  padding:0 0 80px;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+h1,h2,h3,h4{font-family:'Outfit',Georgia,sans-serif;line-height:1.25;margin:0}
+code{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:.9em;
+  background:#1e293b;padding:1px 6px;border-radius:4px}
+
+/* portada */
+.hero{padding:56px 0 34px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.hero .kick{color:var(--acc2);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:40px;margin:12px 0 14px;letter-spacing:-.02em}
+.hero h1 b{color:var(--gold)}
+.hero p{color:var(--mut);font-size:17.5px;margin:0;max-width:760px}
+.hero .ficha{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:13.5px;color:var(--mut)}
+.hero .ficha b{color:var(--ink)}
+
+/* la tesis */
+.tesis{background:linear-gradient(135deg,#141c2e,#0f1523);border:1px solid var(--line);
+  border-left:4px solid var(--gold);border-radius:12px;padding:22px 26px;margin:30px 0}
+.tesis p{margin:0;font-size:18px}
+.tesis b{color:var(--gold)}
+
+/* navegación */
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,14,26,.96);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:11px 0}
+.nav-in{max-width:1000px;margin:0 auto;padding:0 22px;display:flex;gap:8px;flex-wrap:wrap;
+  align-items:center}
+.nav a{color:var(--mut);text-decoration:none;font-size:12.5px;padding:5px 10px;border-radius:6px;
+  border:1px solid transparent;white-space:nowrap;transition:.15s}
+.nav a:hover{color:var(--ink);border-color:var(--line);background:var(--card)}
+.nav .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+
+/* módulos */
+.mod{margin:46px 0 0;scroll-margin-top:70px}
+.mod-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px}
+.badge{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;white-space:nowrap;margin-top:4px}
+.badge.compuerta{background:rgba(124,58,237,.16);color:#c4b5fd;border:1px solid rgba(124,58,237,.4)}
+.badge.ejecucion{background:rgba(37,99,235,.16);color:#93c5fd;border:1px solid rgba(37,99,235,.4)}
+.badge.puente{background:rgba(212,166,60,.16);color:#f0d391;border:1px solid rgba(212,166,60,.4)}
+.mod-head h2{font-size:27px;letter-spacing:-.015em}
+.mod-sub{color:var(--mut);font-size:15px;margin:0 0 20px 0;max-width:800px}
+h3{font-size:17.5px;color:var(--acc2);margin:26px 0 8px}
+h3:first-child{margin-top:0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px 22px;margin:12px 0}
+.card p{margin:9px 0}
+.card p:first-child{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.regla{background:rgba(212,166,60,.1);border:1px solid rgba(212,166,60,.35);border-radius:9px;
+  padding:14px 18px;margin:14px 0;font-size:17px;text-align:center;line-height:1.5}
+.pregunta{background:rgba(37,99,235,.1);border-left:4px solid var(--acc);border-radius:8px;
+  padding:12px 18px;margin:12px 0;font-size:17.5px;font-weight:600}
+.formula{font-family:'IBM Plex Mono',monospace;font-size:19px;text-align:center;
+  background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.3);border-radius:9px;
+  padding:14px;margin:12px 0;letter-spacing:.02em}
+.idea{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.28);
+  border-left:4px solid var(--ok);border-radius:9px;padding:14px 18px;margin:16px 0;font-size:15px}
+.warn{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);
+  border-left:4px solid var(--warn);border-radius:9px;padding:14px 18px;margin:16px 0;font-size:15px}
+.caso{background:linear-gradient(135deg,#161d2f,#111827);border:1px solid rgba(212,166,60,.3);
+  border-radius:11px;padding:18px 22px;margin:18px 0}
+.caso-tit{color:var(--gold);font-weight:700;font-size:14px;text-transform:uppercase;
+  letter-spacing:.06em;margin-bottom:10px}
+.caso p{margin:9px 0}
+.caso-nota{color:var(--mut);font-size:13.5px;font-style:italic;border-top:1px solid var(--line);
+  padding-top:10px;margin-top:12px !important}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#1a2332;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);
+  font-weight:600}
+td b{color:var(--acc2)}
+.nota{color:var(--mut);font-size:13.5px}
+
+/* escalones */
+.escalones{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+@media(max-width:760px){.escalones{grid-template-columns:repeat(2,1fr)}}
+.esc{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:16px 12px;
+  text-align:center}
+.esc-num{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin:0 auto 9px}
+.esc-tit{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--ink)}
+.esc-preg{font-size:12.5px;color:var(--mut);margin-top:4px}
+
+/* semáforos */
+.sema{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.sema.verde{background:var(--ok);box-shadow:0 0 8px rgba(16,185,129,.6)}
+.sema.amar{background:var(--warn);box-shadow:0 0 8px rgba(245,158,11,.6)}
+.sema.rojo{background:var(--bad);box-shadow:0 0 8px rgba(239,68,68,.6)}
+
+/* matriz */
+.matriz td.c3{background:rgba(16,185,129,.13);color:#6ee7b7;font-weight:600}
+.matriz td.c2{background:rgba(37,99,235,.13);color:#93c5fd}
+.matriz td.c1{background:rgba(245,158,11,.1);color:#fcd34d}
+.matriz td.c0{background:rgba(239,68,68,.1);color:#fca5a5}
+
+/* ejercicios */
+.ejercicio{background:var(--card2);border:1px dashed #334155;border-radius:11px;
+  padding:16px 20px;margin:18px 0}
+.ej-lab{color:var(--gold);font-size:11.5px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:8px}
+.ejercicio p{margin:8px 0;font-size:14.5px}
+.ejercicio textarea{width:100%;min-height:120px;background:#0a0e1a;color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.6 'IBM Plex Mono',monospace;
+  resize:vertical;margin-top:10px}
+.ejercicio textarea:focus{outline:none;border-color:var(--acc)}
+.ej-save{font-size:11.5px;color:var(--mut);margin-top:6px}
+
+/* listas */
+ol.doce li,ol.ocho li{margin:7px 0}
+
+/* examen */
+.examen{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin:44px 0}
+.examen h2{font-size:24px;margin-bottom:6px}
+.preg{margin:22px 0;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.preg:last-of-type{border-bottom:none}
+.preg-txt{font-weight:600;margin-bottom:11px;font-size:15.5px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{background:var(--card2);border:1px solid var(--line);border-radius:8px;
+  padding:11px 15px;cursor:pointer;font-size:14.5px;transition:.15s;display:flex;gap:10px}
+.opt:hover{border-color:var(--acc);background:#161e30}
+.opt.sel{border-color:var(--acc);background:rgba(37,99,235,.15)}
+.opt.ok{border-color:var(--ok);background:rgba(16,185,129,.15)}
+.opt.bad{border-color:var(--bad);background:rgba(239,68,68,.13)}
+.opt .mk{color:var(--mut);font-family:'IBM Plex Mono',monospace;font-size:12.5px}
+.btn{background:var(--acc);color:#fff;border:none;border-radius:9px;padding:13px 30px;
+  font:600 15px 'Inter',sans-serif;cursor:pointer;transition:.15s;margin-top:8px}
+.btn:hover{background:#1d4ed8}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--mut);margin-left:10px}
+.btn.sec:hover{background:var(--card2);color:var(--ink)}
+.resultado{margin-top:20px;padding:18px;border-radius:10px;font-size:17px;font-weight:600;
+  display:none;text-align:center}
+.resultado.show{display:block}
+.resultado.bien{background:rgba(16,185,129,.15);border:1px solid var(--ok);color:#6ee7b7}
+.resultado.mal{background:rgba(245,158,11,.13);border:1px solid var(--warn);color:#fcd34d}
+
+/* cierre */
+.cierre{margin:50px 0 0;padding:28px 26px;background:linear-gradient(135deg,#141c2e,#0f1523);
+  border:1px solid var(--line);border-radius:12px}
+.cierre h2{font-size:22px;margin-bottom:12px}
+.cierre p{color:var(--mut);font-size:15px;margin:10px 0}
+.pie{text-align:center;color:#475569;font-size:12.5px;margin-top:44px;
+  border-top:1px solid var(--line);padding-top:20px}
+.pie a{color:var(--mut);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kick">Ventas B2B industriales · Curso integrado</div>
+    <h1>Primero <b>¿podemos?</b><br>Después <b>¿cómo ganamos?</b></h1>
+    <p>La Escalera al Éxito y la Venta Compleja siempre se enseñaron por separado. Acá se juntan en el único
+    orden que funciona: la Escalera decide si vendés, la Venta Compleja decide cómo ganás.</p>
+    <div class="ficha">
+      <span><b>12 secciones</b> en 2 bloques</span>
+      <span><b>9 ejercicios</b> prácticos</span>
+      <span><b>Examen final</b> de 12 preguntas</span>
+      <span><b>Casos genéricos</b>, sin clientes ni montos</span>
+    </div>
+  </header>
+
+  <div class="tesis">
+    <p><b>El error que este curso corrige:</b> una estrategia de venta perfecta, aplicada a una oportunidad
+    que nunca podías ejecutar. Y su gemelo: una cuenta bien calificada, perdida porque nunca supiste quién
+    podía vetarla.</p>
+  </div>
+</div>
+
+<div class="nav"><div class="nav-in"><a href="#m0">La Escalera</a><a href="#m1p">P</a><a href="#m1m">M</a><a href="#m1r">R</a><a href="#m2">N × Pv × Map</a><a href="#m3">F × Mt × E</a><a href="#puente">Terminó la compuerta. Ahora se compite.</a><a href="#v1">Se compra antes de que vendas</a><a href="#v2">El Team de Compras</a><a href="#v3">El ABC</a><a href="#v4">Ejecución</a><a href="#v5">Siembra y calificación</a><span class="sep"></span><a href="#examen">Examen</a></div></div>
+
+<div class="wrap">
+
+<section class="mod" id="m0">
+  <div class="mod-head">
+    <span class="badge compuerta">Compuerta · antes de vender</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">Módulo 0 · La compuerta</p>
+  <h2>La Escalera: ¿podés vender esto, sí o no?</h2>
+  <p class="mod-sub">Antes de preparar una propuesta, antes de entrar a una reunión, antes de mirar un precio. Cuatro escalones, y uno que no se salta.</p>
+<div class="card">
+  <p><b>La regla de hierro, y va primero porque es la que se rompe siempre:</b></p>
+  <div class="regla">No se sube un escalón si el anterior no está cerrado.<br>
+  En particular: <b>si R no está resuelto, está PROHIBIDO vender.</b></div>
+  <p>Una venta cerrada que no podés ejecutar no es una venta: es una deuda con fecha. Se cobra una vez y se paga
+  tres años en reputación.</p>
+</div>
+
+<div class="escalones">
+  <div class="esc">
+    <div class="esc-num">1</div>
+    <div class="esc-tit">P × M × R</div>
+    <div class="esc-preg">¿Podemos cumplir?</div>
+  </div>
+  <div class="esc">
+    <div class="esc-num">2</div>
+    <div class="esc-tit">N × Pv × Map</div>
+    <div class="esc-preg">¿Dónde está el dinero?</div>
+  </div>
+  <div class="esc">
+    <div class="esc-num">3</div>
+    <div class="esc-tit">F × Mt × E</div>
+    <div class="esc-preg">¿Dónde ponemos el foco?</div>
+  </div>
+  <div class="esc">
+    <div class="esc-num">4</div>
+    <div class="esc-tit">Pv × Mt × Pc</div>
+    <div class="esc-preg">¿Cuál es el plan?</div>
+  </div>
+</div>
+</section>
+
+<section class="mod" id="m1p">
+  <div class="mod-head">
+    <span class="badge compuerta">Compuerta · antes de vender</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">Escalón 1 · parte 1</p>
+  <h2>P — ¿Qué vendés exactamente?</h2>
+  <p class="mod-sub">En una frase. No un párrafo, no una lista de características.</p>
+<div class="card">
+  <p>La pregunta que separa a un vendedor de un tomador de pedidos:</p>
+  <div class="pregunta">«¿Qué vendés, exactamente, y por qué alguien debería comprártelo a vos y no a otro?»</div>
+  <p>Si la respuesta ocupa tres diapositivas, no tenés respuesta. Una frase, con su vector de diferenciación.</p>
+</div>
+
+<h3>El vector de diferenciación (Vd): máximo 5 componentes</h3>
+<div class="card">
+  <p>Cada componente tiene que ser específico y verificable. <b>«Somos mejores» no es un componente.</b>
+  La prueba: un competidor no puede decirlo con la misma frase sin mentir.</p>
+  <table>
+    <tr><th>No sirve</th><th>Sí sirve</th></tr>
+    <tr><td>«Tenemos buena ingeniería»</td><td>«Ingeniería local que responde en 24 h, no un call center en otro país»</td></tr>
+    <tr><td>«Somos los más rápidos»</td><td>«Plazo de puesta en servicio medido en semanas, no en trimestres»</td></tr>
+    <tr><td>«Buen soporte»</td><td>«Hacemos el trámite regulatorio que el cliente tendría que aprender a hacer»</td></tr>
+  </table>
+</div>
+
+<div class="idea"><b>El 10% de innovación.</b> No necesitás ser el doble de bueno: necesitás un 10% que el
+otro no tiene. Ese 10% es lo que saca la conversación del precio y la pone en el valor. Sin un 10%, competís
+por descuento — y el descuento es la única variable que cualquiera puede igualar.</div>
+
+<div class="ejercicio">
+  <div class="ej-lab">Ejercicio 1</div>
+  <p>Escribí el P de tu producto o servicio en <b>una sola frase</b>. Después, tres componentes de vector de
+  diferenciación que un competidor no podría copiar el mismo día.</p>
+  <textarea placeholder="P: ...&#10;&#10;Vd 1: ...&#10;Vd 2: ...&#10;Vd 3: ..."></textarea>
+</div>
+</section>
+
+<section class="mod" id="m1m">
+  <div class="mod-head">
+    <span class="badge compuerta">Compuerta · antes de vender</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">Escalón 1 · parte 2</p>
+  <h2>M — ¿Hay gente hambrienta?</h2>
+  <p class="mod-sub">Que tu producto sea bueno no alcanza. El mercado tiene que estar apurado por resolver esto.</p>
+<div class="card">
+  <p>Cinco preguntas, y ninguna se contesta con una opinión:</p>
+  <table>
+    <tr><th>Pregunta</th><th>Qué NO es respuesta</th></tr>
+    <tr><td>¿Quién compra, con cargo?</td><td>«Las empresas del rubro»</td></tr>
+    <tr><td>¿Es obligatorio o discrecional?</td><td>«Es importante para ellos»</td></tr>
+    <tr><td>¿Cuántos clientes hay?</td><td>«Muchos»</td></tr>
+    <tr><td>¿Crece o se contrae?</td><td>«Siempre hay trabajo»</td></tr>
+    <tr><td>¿Están bajo presión hoy?</td><td>«En algún momento les va a hacer falta»</td></tr>
+  </table>
+</div>
+
+<div class="idea"><b>Un mercado obligatorio siempre es más fácil que uno discrecional.</b> Si una norma, una
+multa o un plazo obligan a comprar, el cliente ya tiene el presupuesto justificado y no tenés que crear la
+necesidad: solo tenés que ser el que la resuelve. Si comprar es opcional, competís contra «no hacer nada» —
+el competidor más barato que existe.</div>
+
+<div class="warn"><b>El error de contar mercados mal.</b> Un mercado no se cuenta con el número de empresas de un
+documento: se cuenta con <b>el número de instalaciones que tienen el problema</b>. Si vendés un equipo por
+instalación y licitaciones de 2, 15 o 21 unidades, multiplicar el precio de un proyecto por el total de
+instalaciones te da un número grande y falso. Antes de totalizar: abrí <b>una compra real</b> y compará cantidad
+pedida × precio unitario contra el total que estás suponiendo.</div>
+
+<div class="ejercicio">
+  <div class="ej-lab">Ejercicio 2</div>
+  <p>Contestá las cinco preguntas de M para tu mercado, con un número en cada una. Si no tenés el número,
+  escribí <b>«no medido»</b> — no escribas una aproximación disfrazada de dato.</p>
+  <textarea placeholder="1. Qui&#233;n compra (cargo): ...&#10;2. Obligatorio o discrecional: ...&#10;3. Cu&#225;ntos clientes (n&#250;mero): ...&#10;4. Crece o se contrae: ...&#10;5. Presi&#243;n actual: ..."></textarea>
+</div>
+</section>
+
+<section class="mod" id="m1r">
+  <div class="mod-head">
+    <span class="badge compuerta">Compuerta · antes de vender</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">Escalón 1 · parte 3 · la que decide</p>
+  <h2>R — Capacidad de respuesta: el semáforo</h2>
+  <p class="mod-sub">Esta es la única pregunta que tiene poder de veto sobre todo lo que viene después.</p>
+<div class="card">
+  <p><b>R no es el historial de la empresa: es la capacidad de las personas que hoy la forman.</b>
+  Una línea nueva tiene cero ventas por definición — eso no dice nada sobre si se puede ejecutar.
+  La trampa es leer el ERP, ver cero, y concluir «sin experiencia».</p>
+  <p>Antes de escribir «sin experiencia», agotá estas cuatro fuentes:</p>
+  <ol>
+    <li><b>El equipo que entró</b>, con nombre y cargo. Un especialista con años en el competidor es R verde
+    aunque la empresa nunca haya cerrado esa línea.</li>
+    <li><b>El respaldo del fabricante.</b> Si aporta ingeniería, la falta de casos propios pesa menos.</li>
+    <li><b>El material que esas personas produjeron antes</b>: cotizaciones, planos, hojas de cálculo.
+    Es prueba de capacidad aunque el archivo tenga el logo del competidor.</li>
+    <li><b>Prueba de ejecución previa</b> en el propio historial, para las líneas maduras.</li>
+  </ol>
+</div>
+
+<h3>Las cinco dimensiones de R</h3>
+<div class="card">
+  <table>
+    <tr><th>Dimensión</th><th>La pregunta honesta</th></tr>
+    <tr><td>Producto / equipo</td><td>¿Cumple al 100% lo que la especificación exige?</td></tr>
+    <tr><td>Quién ejecuta</td><td>¿Está certificado? ¿Lo hizo antes, o va a aprender en tu obra?</td></tr>
+    <tr><td>Proveedor / fabricante</td><td>¿Nos da ventaja o nos frena?</td></tr>
+    <tr><td>Tiempo de respuesta</td><td>¿El plazo real contra lo que el cliente espera?</td></tr>
+    <tr><td>Competencia</td><td>¿Alguien cumple mejor que nosotros? ¿En qué exactamente?</td></tr>
+  </table>
+</div>
+
+<h3>El semáforo y qué hacer con él</h3>
+<div class="card">
+  <table>
+    <tr><th>Estado</th><th>Acción</th></tr>
+    <tr><td><span class="sema verde"></span> Todo verde</td><td>Subir al Escalón 2.</td></tr>
+    <tr><td><span class="sema amar"></span> Algún amarillo</td><td>Resolver en 30 días antes de subir. Con fecha y responsable.</td></tr>
+    <tr><td><span class="sema rojo"></span> Algún rojo</td><td><b>Prohibido subir.</b> Plan correctivo inmediato. Si no se resuelve, se retira el producto del portafolio.</td></tr>
+  </table>
+</div>
+
+<h3>Los 3 caminos cuando R está en rojo</h3>
+<div class="card">
+  <table>
+    <tr><th>Camino</th><th>Qué hacés</th><th>Cuándo conviene</th></tr>
+    <tr><td><b>A — Cambiar</b></td><td>Reemplazar el componente débil</td><td>Cuando el proveedor es el problema y hay alternativa</td></tr>
+    <tr><td><b>B — Redefinir</b></td><td>Buscar el nicho donde tu capacidad SÍ alcanza</td><td>Cuando el mercado total es chico recortado, pero rentable</td></tr>
+    <tr><td><b>C — Diferenciar</b></td><td>Competir por servicio, no por producto</td><td>Cuando el producto se volvió commodity y el valor está en el proceso</td></tr>
+  </table>
+</div>
+
+<div class="caso">
+  <div class="caso-tit">Caso genérico — cuando el producto se vuelve commodity</div>
+  <p>Una empresa vendía un equipo de medición con buena posición. Un competidor global lanzó un modelo con
+  más prestaciones al mismo precio, y la R pasó de verde a rojo: ya no se podía decir «nuestro equipo es el
+  mejor».</p>
+  <p><b>Camino A</b> (adoptar el equipo del competidor) significaba recertificar todo: caro y lento.
+  <b>Camino B</b> (vender solo en el segmento chico que no le interesaba al competidor) daba un mercado
+  demasiado pequeño para sostener la línea.</p>
+  <p><b>Camino C, el elegido:</b> empaquetar el producto dentro de un servicio completo de cumplimiento
+  normativo, donde el fierro es commodity y el valor está en el trámite, la certificación y el soporte local.
+  El margen subió y dejó de competir por el precio del equipo: competía por tranquilidad normativa.</p>
+  <p class="caso-nota">Sin cifras y sin nombres: el mecanismo es lo que se enseña. Cuando el producto se
+  commoditiza, se vende el proceso alrededor del producto.</p>
+</div>
+
+<div class="warn"><b>El costo real de un rojo.</b> Vender lo que no podés cumplir no cuesta una venta.
+Cuesta la reputación en un mercado donde los gerentes se hablan entre ellos. Un «no cumplió» viaja más rápido
+que diez «cumplió».</div>
+
+<div class="ejercicio">
+  <div class="ej-lab">Ejercicio 3</div>
+  <p>Poné semáforo en las cinco dimensiones de R para tu producto. Si tenés un rojo, elegí camino A, B o C y
+  justificá en dos líneas por qué ese y no los otros.</p>
+  <textarea placeholder="Producto / equipo: &#128994;/&#128993;/&#128308; porque...&#10;Qui&#233;n ejecuta: &#128994;/&#128993;/&#128308; porque...&#10;Proveedor: &#128994;/&#128993;/&#128308; porque...&#10;Tiempo: &#128994;/&#128993;/&#128308; porque...&#10;Competencia: &#128994;/&#128993;/&#128308; porque...&#10;&#10;Camino elegido: A / B / C&#10;Por qu&#233;: ..."></textarea>
+</div>
+</section>
+
+<section class="mod" id="m2">
+  <div class="mod-head">
+    <span class="badge compuerta">Compuerta · antes de vender</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">Escalón 2</p>
+  <h2>N × Pv × Map — ¿dónde está el dinero?</h2>
+  <p class="mod-sub">Solo se llega acá con R resuelto. Ahora la pregunta deja de ser «¿podemos?» y pasa a ser «¿dónde?».</p>
+<div class="card">
+  <p><b>N</b> — cuántas cuentas hay en el nicho. <b>Pv</b> — cuánto vale cada una.
+  <b>Map</b> — cuánto esfuerzo cuesta alcanzarla.</p>
+  <p>La matriz decide dónde poner el mes. No es una opinión sobre dónde «se siente» la oportunidad:
+  es una tabla con números.</p>
+</div>
+
+<table class="matriz">
+  <tr><th></th><th>Alto Pv</th><th>Medio Pv</th><th>Bajo Pv</th></tr>
+  <tr><th>Bajo esfuerzo</th><td class="c3">⭐⭐⭐ Foco primario</td><td class="c2">⭐⭐ Volumen</td><td class="c1">⭐ Mantenimiento</td></tr>
+  <tr><th>Medio esfuerzo</th><td class="c3">⭐⭐⭐ Foco primario</td><td class="c2">⭐⭐ Evaluar</td><td class="c0">Descartar</td></tr>
+  <tr><th>Alto esfuerzo</th><td class="c2">⭐⭐ Evaluar ROI</td><td class="c1">Solo estratégico</td><td class="c0">✗ Descartar</td></tr>
+</table>
+
+<div class="warn"><b>Un nicho sin N es una intención, no un nicho.</b> «SCADA» no es un nicho.
+«SCADA en plantas de un rubro concreto» lo es — y se entrega con cuántas plantas hay, cuántas son clientes,
+cuántas están vírgenes. Si no tenés el N medido, escribí <b>«no medido»</b>; no pongas un rango inventado
+para que la tabla se vea completa.</div>
+
+<div class="ejercicio">
+  <div class="ej-lab">Ejercicio 4</div>
+  <p>Elegí tres nichos de tu mercado. Para cada uno: N (cuántas cuentas), Pv (valor estimado de una cuenta),
+  y esfuerzo (bajo / medio / alto). Ubicalo en la matriz.</p>
+  <textarea placeholder="Nicho 1: ... | N: ... | Pv: ... | Esfuerzo: ...  &#8594; cuadrante: ...&#10;Nicho 2: ... | N: ... | Pv: ... | Esfuerzo: ...  &#8594; cuadrante: ...&#10;Nicho 3: ... | N: ... | Pv: ... | Esfuerzo: ...  &#8594; cuadrante: ..."></textarea>
+</div>
+</section>
+
+<section class="mod" id="m3">
+  <div class="mod-head">
+    <span class="badge compuerta">Compuerta · antes de vender</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">Escalón 3 · el foco</p>
+  <h2>F × Mt × E — ¿dónde ponemos el foco y cómo nos posicionamos?</h2>
+  <p class="mod-sub">El foco es producto. El Trivector es la munición. Y la munición se escribe antes de que se escriban las bases.</p>
+<div class="card">
+  <table>
+    <tr><th>Letra</th><th>Qué es</th></tr>
+    <tr><td><b>F — Foco</b></td><td>Cuál producto es el core, cuál el servicio incluido, cuál es recurrente, cuál es upsell. Se vende uno, no el catálogo.</td></tr>
+    <tr><td><b>Mt — Trivector</b></td><td>Tres ventajas únicas. Se desarrolla en el Módulo 3 de este curso.</td></tr>
+    <tr><td><b>E — Posicionamiento</b></td><td>Estrategia sobre personas × estrategia de valor × estrategia de precio. Módulo 3.</td></tr>
+  </table>
+</div>
+<div class="idea">Los Escalones 3 y 4 no se enseñan acá: <b>son este mismo curso</b>. El Trivector, la ecuación de
+valor y la estrategia de precio <em>son</em> el contenido de venta compleja. La Escalera pone el orden; la venta
+compleja pone el cómo.</div>
+</section>
+
+<section class="mod" id="puente">
+  <div class="mod-head">
+    <span class="badge puente">El puente</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">El puente</p>
+  <h2>Terminó la compuerta. Ahora se compite.</h2>
+  <p class="mod-sub">El error que este curso existe para corregir.</p>
+<div class="card">
+  <p>Los dos frameworks existen por separado hace años, y se enseñan por separado. Eso produce dos errores
+  simétricos:</p>
+  <table>
+    <tr><th>Si solo conocés la Escalera</th><th>Si solo conocés la Venta Compleja</th></tr>
+    <tr>
+      <td>Calificás bien, priorizás bien, y después <b>perdés la venta</b> porque no sabés quién decide,
+      quién puede vetar y quién escribe la especificación.</td>
+      <td>Preparás una estrategia brillante sobre una oportunidad que <b>nunca debiste tomar</b> porque no
+      podías ejecutarla.</td>
+    </tr>
+  </table>
+</div>
+
+<div class="regla">La Escalera decide <b>SI</b> vendés.<br>
+La Venta Compleja decide <b>CÓMO</b> ganás.<br>
+Nunca en ese orden invertido.</div>
+
+<div class="warn"><b>Y el punto donde casi todos fallan:</b> la decisión de cotizar ya está tomada cuando
+arranca una licitación. Si llegás con la Venta Compleja a una oportunidad que pasó la compuerta sin mirar R,
+la estrategia es impecable y el resultado es una deuda de ejecución. <b>El Escalón 1 no es una etapa del
+proceso de venta: es la puerta de entrada a él.</b></div>
+</section>
+
+<section class="mod" id="v1">
+  <div class="mod-head">
+    <span class="badge ejecucion">Ejecución · cómo se gana</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">Venta Compleja · Módulo 1</p>
+  <h2>Se compra antes de que vendas</h2>
+  <p class="mod-sub">VENTA COMPLEJA = f(COMPRA COMPLEJA). Tu venta sigue el proceso de compra del cliente, no tu proceso interno.</p>
+<div class="card">
+  <p>La ecuación base de todo el método:</p>
+  <div class="pregunta">VENTA COMPLEJA = f(COMPRA COMPLEJA)</div>
+  <p>No podés vender bien si no entendés cómo compra tu cliente. Cada compra tiene un proceso, y tu venta
+  tiene que seguir ese proceso — no el tuyo.</p>
+</div>
+
+<h3>¿Quién compra? Personas, no empresas</h3>
+<div class="card">
+  <p>En la superficie, compañías: generación, transmisión, distribución, minería, industria.
+  En la realidad, <b>personas</b>: ingenieros, gerentes de operaciones, jefes de mantenimiento. Cada una con
+  sus propios miedos, incentivos y poder de decisión.</p>
+  <p>Tu trabajo es influir en cada una según su rol en la decisión de compra.</p>
+</div>
+
+<h3>¿Por qué compran? La jerarquía de necesidades</h3>
+<div class="card">
+  <table>
+    <tr><th>Nivel</th><th>Necesidad</th><th>Qué se oye en la reunión</th></tr>
+    <tr><td>1</td><td>Seguridad</td><td>«Si esto falla, hay riesgo de que alguien se accidente»</td></tr>
+    <tr><td>2</td><td>Dolor / temor</td><td>«Si no cumplo, me multan y me despiden»</td></tr>
+    <tr><td>3</td><td>Compromiso</td><td>«Mi jefe me pidió resolver esto antes del trimestre»</td></tr>
+    <tr><td>4</td><td>Crecimiento</td><td>«Con esto puedo gestionar tres instalaciones más sin contratar»</td></tr>
+    <tr><td>5</td><td>Placer</td><td>«Ser reconocido como el que modernizó la planta»</td></tr>
+  </table>
+  <p class="nota">El nivel 1 es técnico y es el que el cliente dice en voz alta. El nivel 2 es el que cierra
+  la venta, y casi nunca lo dice primero.</p>
+</div>
+
+<div class="caso">
+  <div class="caso-tit">Cómo suena en la práctica</div>
+  <p>Un gerente de operaciones te dice: <i>«Necesito un sistema redundante»</i>.</p>
+  <p>Lo que está diciendo es: <i>«La última vez que se cayó, me llamó el director a las 3 de la mañana.
+  No quiero que vuelva a pasar»</i>.</p>
+  <p class="caso-nota">Si respondés con arquitectura, perdiste. Si respondés al nivel 2, te ganaste un aliado.</p>
+</div>
+
+<h3>¿Cómo compran? El proceso, y dónde te metés</h3>
+<div class="card">
+  <table>
+    <tr><th>#</th><th>Etapa</th><th>Qué hace el cliente</th><th>Qué hacés vos</th></tr>
+    <tr><td>1</td><td>Necesidad</td><td>Reconoce que tiene un problema</td><td>Activás necesidades latentes (siembra)</td></tr>
+    <tr><td>2</td><td>Búsqueda</td><td>Investiga soluciones posibles</td><td>Te posicionás como experto</td></tr>
+    <tr><td>3</td><td>Evaluación</td><td>Compara alternativas</td><td>Insertás tu Trivector en la especificación</td></tr>
+    <tr><td>4</td><td>Decisión</td><td>Elige proveedor</td><td>Cubrís al CT y al D</td></tr>
+  </table>
+</div>
+
+<h3>La estadística que cambia la agenda</h3>
+<div class="card">
+  <p><b>Nadie entra al «m²» de un comprador técnico antes de la quinta visita.</b></p>
+  <p>Mínimo semanal: cinco visitas. Óptimo: diez. No es una recomendación de esfuerzo: es la matemática de
+  cuántas veces hace falta verse antes de que alguien te deje influir en cómo especifica lo que compra.</p>
+</div>
+
+<div class="ejercicio">
+  <div class="ej-lab">Ejercicio 5</div>
+  <p>Tomá una cuenta real de tu cartera. Escribí el nivel 1 (lo que dicen) y el nivel 2 (lo que callan)
+  de su necesidad. Después, en qué etapa del proceso de compra está hoy.</p>
+  <textarea placeholder="Cuenta: ...&#10;Nivel 1 (lo que dice): ...&#10;Nivel 2 (lo que calla): ...&#10;Etapa actual: necesidad / b&#250;squeda / evaluaci&#243;n / decisi&#243;n&#10;Cu&#225;ntas visitas llevamos: ..."></textarea>
+</div>
+</section>
+
+<section class="mod" id="v2">
+  <div class="mod-head">
+    <span class="badge ejecucion">Ejecución · cómo se gana</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">Venta Compleja · Módulo 2</p>
+  <h2>El Team de Compras: siete roles</h2>
+  <p class="mod-sub">Si no identificás cada uno, estás vendiendo a ciegas.</p>
+<div class="card">
+  <p>En toda venta compleja hay exactamente siete roles. No siete personas necesariamente — a veces una
+  persona hace dos, y a veces el mismo rol lo cubren tres.</p>
+  <table>
+    <tr><th>Rol</th><th>Nombre</th><th>Función</th><th>Cómo abordarlo</th></tr>
+    <tr><td><b>CT</b></td><td>Comprador técnico</td><td>Define <b>QUÉ</b> se compra. Es tu sponsor si lo ganás.</td><td>Entrá a su m². Mostrale el Trivector. Convencelo técnicamente.</td></tr>
+    <tr><td><b>D</b></td><td>Decisor</td><td>Tiene poder de veto. Puede decir NO cuando todos dicen SÍ.</td><td>Llegá antes de la decisión. No lo rodees — involucralo.</td></tr>
+    <tr><td><b>A</b></td><td>Autoridad</td><td>Firma el contrato. Aprueba el presupuesto.</td><td>Mostrale retorno, no especificaciones.</td></tr>
+    <tr><td><b>R</b></td><td>Recomendador</td><td>Sugiere proveedores. Influye en la lista corta.</td><td>Cultivalo con anticipación. Visitas periódicas.</td></tr>
+    <tr><td><b>I</b></td><td>Influencias</td><td>Positivas o negativas. Opinan sin decidir.</td><td>Identificalas rápido. Neutralizá las negativas.</td></tr>
+    <tr><td><b>C</b></td><td>Coach</td><td>Te informa el escenario real. Tu fuente interna.</td><td>Protegelo. Nunca reveles que es tu fuente.</td></tr>
+    <tr><td><b>V</b></td><td>Vendedor</td><td>Vos. El que orquesta.</td><td>No vendas — orquestá.</td></tr>
+  </table>
+</div>
+
+<h3>El CT es tu prioridad #1</h3>
+<div class="card">
+  <p>El CT es quien define <b>qué</b> se debe comprar: puede ser el usuario final, el mantenedor o el
+  ingeniero de proyectos. <b>Sin CT de tu lado, no hay venta.</b></p>
+  <p>Cómo se entra a su m²: no le hables de precio, no le hables de plazos. Hablale de <b>arquitectura</b>.
+  Mostrale diagramas. Preguntale por sus problemas técnicos. Convertite en su asesor, no en su vendedor.</p>
+  <div class="idea"><b>La señal de que entraste:</b> el CT empieza a defender tu solución en reuniones internas
+  donde vos no estás. Cuando le dice a su jefe «esta es la mejor opción técnica» sin que se lo pidas, ganaste
+  esa batalla.</div>
+</div>
+
+<div class="warn"><b>El error del campeón mal elegido.</b> El campeón no es el contacto más alto ni el más
+simpático: es quien tiene el dolor en su propio indicador y peso para venderlo hacia adentro. Una cuenta sin
+campeón es una cuenta huérfana — y un huérfano muere en el primer recorte de presupuesto, porque cuando hay
+que defenderlo en una reunión a la que no fuiste, nadie levanta la mano.</div>
+
+<div class="ejercicio">
+  <div class="ej-lab">Ejercicio 6</div>
+  <p>Mapeá el Team de Compras de tu cuenta: un nombre o cargo por cada rol que conozcas. Los que no conozcás,
+  escribí <b>«no identificado»</b> — ese es tu plan de la próxima semana.</p>
+  <textarea placeholder="CT: ...&#10;D: ...&#10;A: ...&#10;R: ...&#10;I (+ / -): ...&#10;C (coach): ...&#10;&#10;Anti-sponsor: ...&#10;Roles sin identificar: ..."></textarea>
+</div>
+</section>
+
+<section class="mod" id="v3">
+  <div class="mod-head">
+    <span class="badge ejecucion">Ejecución · cómo se gana</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">Venta Compleja · Módulo 3</p>
+  <h2>El ABC: lectura, estrategia, ejecución</h2>
+  <p class="mod-sub">A — leer el escenario. B — posicionarse. C — cubrir bases.</p>
+<h3>A — Lectura del escenario: las 12 preguntas</h3>
+<div class="card">
+  <p>Antes de mover un dedo. Se imprimen, se llevan a la reunión y se completan con el cliente.</p>
+  <ol class="doce">
+    <li>¿Cuál es el <b>ISSUE crítico</b>? ¿Cómo afecta el proceso?</li>
+    <li>¿Por qué necesita comprar? (dolor, beneficio, disponibilidad, normativa, riesgo)</li>
+    <li>¿Quién es la competencia? ¿Hay presupuesto? ¿Otra alternativa?</li>
+    <li>¿Cuál es nuestra posición respecto a la competencia?</li>
+    <li>¿Cuál es el Team de Compras? (CT, D, A, R, I, C)</li>
+    <li>¿Cuál es el presupuesto? ¿Cuándo comprarán?</li>
+    <li>¿Cuándo deben poner en servicio?</li>
+    <li>¿Cómo van a comprar? ¿EPC? ¿Licitación? ¿Quién compra?</li>
+    <li>¿Cuándo cotizarán a firme?</li>
+    <li>¿Hay preferencia por alguna marca?</li>
+    <li>¿Hay algún <b>anti-sponsor</b>?</li>
+    <li><b>Preguntar directamente: «¿Qué haría que me compres a mí?»</b></li>
+  </ol>
+  <p class="nota">La 12 es la más incómoda y la más rentable. Nadie la hace porque da vergüenza preguntarla.
+  El que la hace se ahorra tres meses de suposiciones.</p>
+</div>
+
+<h3>B — Estrategia de posicionamiento</h3>
+<div class="card">
+  <p class="formula">Ep = Ep(Personas) × Ev(Valor) × Precio</p>
+  <p class="nota">El original de la metodología escribe <code>Ep = Ep × Ev × Ep</code>, usando «Ep» dos veces
+  con sentidos distintos (personas y precio). Acá se escribe con el sentido explícito para no confundir;
+  el original queda citado tal cual.</p>
+  <table>
+    <tr><th>Factor</th><th>La pregunta</th></tr>
+    <tr><td><b>Personas</b></td><td>¿Identificaste al CT, D, A, R, I, C? ¿Entraste al m² del CT? ¿Llegaste al D?</td></tr>
+    <tr><td><b>Valor</b></td><td>¿Por qué nos van a comprar a nosotros y no a la competencia?</td></tr>
+    <tr><td><b>Precio</b></td><td>¿Cuál es el precio del competidor más agresivo? ¿Cuál es la disposición a pagar del cliente?</td></tr>
+  </table>
+  <div class="idea"><b>La relación es 20/80.</b> Primero superás el 20% técnico (el CT tiene que estar
+  convencido de que funciona). Después trabajás el 80% emocional: confianza, seguridad, reconocimiento.
+  El error clásico es quedarse toda la venta en el 20 técnico y creer que con eso alcanza.</div>
+</div>
+
+<h3>La ecuación de valor</h3>
+<div class="card">
+  <p class="formula">Ev = Vb × Vd × B</p>
+  <table>
+    <tr><th>Componente</th><th>Qué es</th><th>Si solo tenés esto</th></tr>
+    <tr><td><b>Vb — Valor base</b></td><td>Lo que el cliente espera. Cumplir la especificación.</td><td>Competís por precio. No hay otra salida.</td></tr>
+    <tr><td><b>Vd — Valor diferenciado</b></td><td>Tu Trivector: lo que solo vos ofrecés.</td><td>Acá se gana el margen.</td></tr>
+    <tr><td><b>B — Barreras</b></td><td>Lo que vos tenés y el competidor tendría que subcontractar.</td><td>Acá se gana la licitación cuando atacan por precio.</td></tr>
+  </table>
+</div>
+
+<h3>El Trivector: X1, X2, X3</h3>
+<div class="card">
+  <p>Tres ventajas únicas e irrepetibles. Dos reglas que deciden si sirven:</p>
+  <ol>
+    <li>Si la compra es <b>por licitación</b>, X1, X2 y X3 <b>tienen que estar escritas en las bases técnicas</b>.
+    Si no están en las bases, no existen para la evaluación — no importa cuán ciertas sean.</li>
+    <li>En la propuesta deben aparecer en el <b>resumen ejecutivo</b>. No escondidos en un anexo: el evaluador
+    lee el resumen primero, y a veces es lo único que lee.</li>
+  </ol>
+</div>
+
+<div class="caso">
+  <div class="caso-tit">Caso genérico — la barrera que empareja el precio</div>
+  <p>Un competidor ofrecía un precio más bajo sobre un alcance idéntico. La diferencia estaba en una parte
+  del alcance que el competidor <b>tenía que subcontractar</b>: la puesta en servicio con personal certificado.
+</p>
+  <p>Al incluirlo como requisito, el costo subcontractado del competidor lo dejó por encima del nuestro en la
+  oferta final. La barrera no fue bajar el precio: fue <b>cambiar el cálculo del competidor</b>.</p>
+  <p class="caso-nota">Una barrera se construye con capacidad propia, no con una cláusula inventada. Si también
+  tendrías que subcontractarla, no es barrera: es un requisito que te encarece a vos también.</p>
+</div>
+
+<div class="ejercicio">
+  <div class="ej-lab">Ejercicio 7</div>
+  <p>Escribí tu Trivector: X1, X2 y X3. Para cada uno, decí en qué parte de las bases técnicas debería
+  aparecer y quién tendría que escribirla.</p>
+  <textarea placeholder="X1: ... &#8594; aparece en la base t&#233;cnica: ... &#8594; la escribe: ...&#10;X2: ... &#8594; ...&#10;X3: ... &#8594; ...&#10;&#10;&#191;Cu&#225;l de los tres es adem&#225;s una barrera para el competidor? ..."></textarea>
+</div>
+</section>
+
+<section class="mod" id="v4">
+  <div class="mod-head">
+    <span class="badge ejecucion">Ejecución · cómo se gana</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">Venta Compleja · Módulo 4</p>
+  <h2>Ejecución: del papel al contrato</h2>
+  <p class="mod-sub">Cubrir bases, poner precio, armar la propuesta, cerrar.</p>
+<h3>C — Cubrir bases: CT y D</h3>
+<div class="card">
+  <p>Es la fase donde se gana o se pierde. Dos objetivos, en este orden:</p>
+  <ol>
+    <li><b>Entrar al m² del CT e insertar el Trivector.</b> Si el CT no está convencido de que tu solución es
+    técnicamente superior, no importa cuánto bajes el precio: no vas a ganar.</li>
+    <li><b>Llegar al D.</b> Es quien puede decir NO cuando todos dicen SÍ. No lo rodees: involucralo temprano
+    y mostrale que entendés su negocio, no solo su especificación.</li>
+  </ol>
+  <div class="warn" style="margin-top:12px"><b>Si hay una influencia negativa:</b> identificarla de inmediato
+  y neutralizarla con datos, no con confrontación. Una influencia negativa no se combate: se rodea con aliados
+  más fuertes.</div>
+</div>
+
+<h3>Estrategia de precios</h3>
+<div class="card">
+  <table>
+    <tr><th>Tipo de oferta</th><th>Cuándo se usa</th><th>Cómo se cotiza</th></tr>
+    <tr><td><b>Presupuestal</b></td><td>El cliente está calculando su inversión. No va a comprar todavía.</td><td>Precio de cierre + 15%</td></tr>
+    <tr><td><b>A firme</b></td><td>El cliente va a comprar. Es la oferta definitiva.</td><td>Con sensibilidad de precios hecha antes</td></tr>
+  </table>
+  <p><b>Checklist de sensibilidad, antes de mandar el número:</b></p>
+  <ol>
+    <li>¿Cuál es la referencia de precio que tiene el cliente?</li>
+    <li>¿Cuál es el precio del competidor más agresivo?</li>
+    <li>¿Cuánto está dispuesto a pagar <b>por nosotros</b>?</li>
+    <li>¿Es un cliente que siempre pide una rebaja adicional, gane quien gane?</li>
+  </ol>
+</div>
+
+<h3>La propuesta: quién escribe cada parte</h3>
+<div class="card">
+  <table>
+    <tr><th>Sección</th><th>Contenido</th><th>Quién la hace</th></tr>
+    <tr><td>Resumen ejecutivo</td><td>Por qué deben comprarnos. El Trivector visible.</td><td><b>El vendedor</b></td></tr>
+    <tr><td>Alcances</td><td>De dónde salió la información para diseñar. Qué incluye.</td><td>Ingeniería</td></tr>
+    <tr><td>Excepciones</td><td>Lo que <b>NO</b> incluye.</td><td>Ingeniería</td></tr>
+    <tr><td>Descripción de la solución</td><td>Arquitectura, diagramas, respuesta punto por punto.</td><td>Ingeniería</td></tr>
+    <tr><td>Opcionales</td><td>Equipos, servicios, capacitación adicional.</td><td>Vendedor + ingeniería</td></tr>
+    <tr><td>Anexos</td><td>Planos, cartas Gantt, currículums.</td><td>Ingeniería</td></tr>
+  </table>
+  <div class="idea"><b>Regla de oro:</b> si el vendedor no es capaz de escribir el resumen ejecutivo, no sabe
+  por qué le van a comprar. El resumen ejecutivo no es un resumen del documento: es un argumento de venta.</div>
+</div>
+
+<h3>Cierre de la orden de compra</h3>
+<div class="card">
+  <p>Llegar hasta acá no significa que ganaste. El cierre tiene su propia estrategia:</p>
+  <ol>
+    <li>Definir la estrategia de cierre con el gerente comercial.</li>
+    <li>No descuidar nada hasta tener la orden firmada.</li>
+    <li>Seguir leyendo el escenario: las cosas cambian hasta el último minuto.</li>
+    <li>El CT te guía en el cierre. Si está convencido, te dice exactamente qué falta.</li>
+  </ol>
+</div>
+
+<div class="ejercicio">
+  <div class="ej-lab">Ejercicio 8</div>
+  <p>Para tu oportunidad abierta: ¿oferta presupuestal o a firme? Respondé las cuatro preguntas de sensibilidad
+  y escribí el argumento del resumen ejecutivo en tres líneas.</p>
+  <textarea placeholder="Tipo de oferta: presupuestal / a firme&#10;&#10;1. Referencia de precio del cliente: ...&#10;2. Competidor m&#225;s agresivo: ...&#10;3. Disposici&#243;n a pagar por nosotros: ...&#10;4. Pide rebaja siempre: s&#237;/no&#10;&#10;Resumen ejecutivo (3 l&#237;neas): ..."></textarea>
+</div>
+</section>
+
+<section class="mod" id="v5">
+  <div class="mod-head">
+    <span class="badge ejecucion">Ejecución · cómo se gana</span>
+  </div>
+  <p class="kick" style="color:var(--mut);font-size:12.5px;letter-spacing:.1em;
+     text-transform:uppercase;margin:10px 0 6px">Venta Compleja · Módulo 5</p>
+  <h2>Siembra y calificación</h2>
+  <p class="mod-sub">Generar demanda donde no existe, y filtrarla antes de gastar tiempo.</p>
+<h3>El 90/10</h3>
+<div class="card">
+  <p><b>El 90% de las oportunidades no las está buscando el cliente.</b> Tenés que activarlas.</p>
+  <table>
+    <tr><th>Necesidad activa (10%)</th><th>Necesidad latente (90%)</th></tr>
+    <tr>
+      <td>El cliente ya sabe que necesita algo. Publicó una licitación, pidió cotización.<br>
+      <b>Llegás tarde: competís por precio.</b></td>
+      <td>El cliente tiene un problema pero no lo reconoce como urgente.<br>
+      <b>Llegás primero: definís la especificación y ponés tus reglas.</b></td>
+    </tr>
+  </table>
+  <p><b>Cómo se activa una latente:</b> mostrale un riesgo importante que no había considerado, o un beneficio
+  económico que está dejando sobre la mesa.</p>
+</div>
+
+<h3>Siembra: los canales</h3>
+<div class="card">
+  <table>
+    <tr><th>Canal</th><th>Qué se hace</th></tr>
+    <tr><td>Correo con casos</td><td>Mandarle a un rol específico cómo se resolvió su problema en otra parte</td></tr>
+    <tr><td>Artículos técnicos</td><td>«Los errores más caros en…» — se posiciona por el problema, no por el producto</td></tr>
+    <tr><td>Ferias</td><td>Captura de contactos y conversaciones de pasillo</td></tr>
+    <tr><td>Búsqueda web</td><td>Contenido que responde exactamente la consulta que hace el que tiene el problema</td></tr>
+  </table>
+</div>
+
+<h3>El filtro: 8 preguntas de calificación</h3>
+<div class="card">
+  <p>No todas las oportunidades merecen tu tiempo. Antes de invertir energía:</p>
+  <ol class="ocho">
+    <li>¿Tenemos una oferta de valor? (beneficio − costo)</li>
+    <li>¿Tenemos una ventaja, o podemos construirla?</li>
+    <li>¿Cuánta energía de venta va a consumir?</li>
+    <li>¿Ya desarrollamos esta solución antes?</li>
+    <li>¿Cuál es el nivel de riesgo del suministro?</li>
+    <li>¿El negocio tiene proyección a futuro?</li>
+    <li>¿La oportunidad está realmente abierta para nosotros?</li>
+    <li>¿Obtendremos un margen razonable?</li>
+  </ol>
+  <div class="warn" style="margin-top:12px">Si la respuesta a la 1, 2 o 7 es «no», la oportunidad no se
+  califica: <b>se descarta</b>. Ahí es donde la calificación se conecta con la compuerta del módulo 0.</div>
+</div>
+
+<div class="ejercicio">
+  <div class="ej-lab">Ejercicio 9</div>
+  <p>Elegí una cuenta que hoy no te compra nada y diseñá una acción de siembra concreta: qué riesgo le vas a
+  mostrar, con qué dato, y a qué rol se lo vas a mandar.</p>
+  <textarea placeholder="Cuenta: ...&#10;Riesgo que no ha considerado: ...&#10;Dato que lo respalda: ...&#10;Rol al que le hablo: ...&#10;Canal: ...&#10;Fecha de la acci&#243;n: ..."></textarea>
+</div>
+</section>
+
+<section class="examen" id="examen">
+  <h2>Examen final</h2>
+  <p class="nota" style="margin-top:4px">12 preguntas. Se corrige al instante. No hay nota: hay diagnóstico.</p>
+<div class="preg" data-c="0">
+  <div class="preg-txt">1. ¿Qué decide la Escalera y qué decide la Venta Compleja?</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>La Escalera decide SI vendés; la Venta Compleja decide CÓMO ganás</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>La Escalera decide el precio; la Venta Compleja decide el producto</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>Son dos nombres del mismo método</span></div></div>
+</div>
+<div class="preg" data-c="1">
+  <div class="preg-txt">2. Si R está en rojo (no podemos cumplir), ¿qué está prohibido?</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>Seguir vendiendo con descuento</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>Subir al Escalón 2: la oportunidad no se trabaja</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>Hablar con el cliente</span></div></div>
+</div>
+<div class="preg" data-c="1">
+  <div class="preg-txt">3. R (capacidad de respuesta) se mide sobre:</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>El historial de ventas de la empresa</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>Las personas que hoy forman la empresa y el respaldo del fabricante</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>El tamaño del mercado</span></div></div>
+</div>
+<div class="preg" data-c="2">
+  <div class="preg-txt">4. Cuando el producto se vuelve commodity (un competidor lanza algo mejor al mismo precio), el camino C es:</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>Bajar el precio hasta ganar</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>Cambiar de proveedor</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>Diferenciar por servicio: vender el proceso alrededor del producto</span></div></div>
+</div>
+<div class="preg" data-c="1">
+  <div class="preg-txt">5. Un nicho sin N es:</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>Un nicho rentable</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>Una intención, no un nicho</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>Un mercado discrecional</span></div></div>
+</div>
+<div class="preg" data-c="1">
+  <div class="preg-txt">6. La ecuación base de la venta compleja es:</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>Venta = precio × calidad</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>Venta compleja = f(compra compleja)</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>Venta = necesidad × presupuesto</span></div></div>
+</div>
+<div class="preg" data-c="1">
+  <div class="preg-txt">7. El CT (comprador técnico) es:</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>El que firma el contrato</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>Quien define QUÉ se compra — tu sponsor si lo ganás</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>El gerente de compras</span></div></div>
+</div>
+<div class="preg" data-c="1">
+  <div class="preg-txt">8. El D (decisor) tiene el poder de:</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>Aprobar el presupuesto</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>Decir NO cuando todos dicen SÍ</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>Escribir la especificación técnica</span></div></div>
+</div>
+<div class="preg" data-c="1">
+  <div class="preg-txt">9. ¿Qué porcentaje de las necesidades son latentes?</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>50%</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>90%</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>30%</span></div></div>
+</div>
+<div class="preg" data-c="1">
+  <div class="preg-txt">10. En Ev = Vb × Vd × B, si solo tenés Vb:</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>Ganás por margen</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>Competís por precio</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>No podés vender</span></div></div>
+</div>
+<div class="preg" data-c="1">
+  <div class="preg-txt">11. El Trivector (X1, X2, X3) debe aparecer en:</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>El anexo técnico</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>Las bases técnicas Y el resumen ejecutivo</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>La cotización de precio</span></div></div>
+</div>
+<div class="preg" data-c="1">
+  <div class="preg-txt">12. ¿Cuál es la relación técnica/emoción en venta compleja?</div>
+  <div class="opts"><div class="opt" data-i="0"><span class="mk">A</span><span>50/50</span></div><div class="opt" data-i="1"><span class="mk">B</span><span>20/80</span></div><div class="opt" data-i="2"><span class="mk">C</span><span>80/20</span></div></div>
+</div>
+  <button class="btn" id="corregir">Corregir examen</button>
+  <button class="btn sec" id="reintentar">Reintentar</button>
+  <div class="resultado" id="resultado"></div>
+</section>
+
+<div class="cierre">
+  <h2>Lo que hay que llevarse</h2>
+  <p><b>1.</b> Un agente no reemplaza a un vendedor: lo obliga a escribir lo que antes improvisaba.</p>
+  <p><b>2.</b> Si R no está resuelto, no hay oportunidad. Hay una deuda de ejecución con fecha.</p>
+  <p><b>3.</b> El 90% de las oportunidades están latentes. Llegar primero es la única ventaja que no se compra.</p>
+  <p><b>4.</b> El Trivector que no está en las bases técnicas no existe para la evaluación.</p>
+  <p><b>5.</b> Sin campeón, la cuenta muere en el primer recorte de presupuesto.</p>
+</div>
+
+<div class="pie">
+  Material docente · Metodología CONECTA · Casos genéricos, sin datos de clientes
+</div>
+</div>
+
+<script>
+// ── examen ──
+const pregs = [...document.querySelectorAll('.preg')];
+const estado = new Array(pregs.length).fill(null);
+
+pregs.forEach((p, pi) => {
+  p.querySelectorAll('.opt').forEach(o => {
+    o.addEventListener('click', () => {
+      if (p.dataset.bloqueado === '1') return;
+      p.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+      o.classList.add('sel');
+      estado[pi] = parseInt(o.dataset.i, 10);
+    });
+  });
+});
+
+document.getElementById('corregir').addEventListener('click', () => {
+  const sinResponder = estado.filter(e => e === null).length;
+  if (sinResponder > 0) {
+    const r = document.getElementById('resultado');
+    r.className = 'resultado show mal';
+    r.textContent = 'Faltan ' + sinResponder + ' pregunta(s) sin responder.';
+    return;
+  }
+  let bien = 0;
+  pregs.forEach((p, pi) => {
+    const correcta = parseInt(p.dataset.c, 10);
+    p.dataset.bloqueado = '1';
+    p.querySelectorAll('.opt').forEach(o => {
+      const i = parseInt(o.dataset.i, 10);
+      if (i === correcta) o.classList.add('ok');
+      else if (i === estado[pi]) o.classList.add('bad');
+    });
+    if (estado[pi] === correcta) bien++;
+  });
+  const r = document.getElementById('resultado');
+  const pct = Math.round(bien / pregs.length * 100);
+  if (bien === pregs.length) {
+    r.className = 'resultado show bien';
+    r.textContent = 'Perfecto: ' + bien + '/' + pregs.length + '. Entendiste el orden: primero si podemos, después cómo ganamos.';
+  } else if (pct >= 75) {
+    r.className = 'resultado show bien';
+    r.textContent = bien + '/' + pregs.length + ' correctas (' + pct + '%). Revisa las marcadas en rojo.';
+  } else {
+    r.className = 'resultado show mal';
+    r.textContent = bien + '/' + pregs.length + ' correctas (' + pct + '%). Vuelve a los módulos marcados en rojo.';
+  }
+});
+
+document.getElementById('reintentar').addEventListener('click', () => {
+  estado.fill(null);
+  pregs.forEach(p => {
+    delete p.dataset.bloqueado;
+    p.querySelectorAll('.opt').forEach(o => o.classList.remove('ok', 'bad', 'sel'));
+  });
+  document.getElementById('resultado').className = 'resultado';
+});
+
+// ── guardar ejercicios en el navegador ──
+const area = [...document.querySelectorAll('.ejercicio textarea')];
+area.forEach((t, i) => {
+  const key = 'vc_esc_ej_' + i;
+  try {
+    const v = localStorage.getItem(key);
+    if (v) t.value = v;
+  } catch (e) {}
+  t.addEventListener('input', () => {
+    try { localStorage.setItem(key, t.value); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>
