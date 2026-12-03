@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "regla": "Estos valores se consultan por clave, nunca por similitud. Cada uno lleva fuente y vigencia.",
+    "compilado": "2026-09-21",
+    "advertencia": "Algunas entradas quedaron sin fecha de término al momento de compilar. Una vigencia_hasta nula NO significa que el valor siga vigente."
+  },
+  "tasas": [
+    {
+      "clave": "iva",
+      "concepto": "IVA tasa general",
+      "valor": 19,
+      "unidad": "%",
+      "vigencia_desde": "2003-10-01",
+      "vigencia_hasta": null,
+      "fuente": "DL 825/1974, Art. 14"
+    },
+    {
+      "clave": "idpc_general",
+      "concepto": "Impuesto de Primera Categoría régimen general",
+      "valor": 27,
+      "unidad": "%",
+      "vigencia_desde": "2020-01-01",
+      "vigencia_hasta": null,
+      "fuente": "SII FAQ tasas IDPC (consulta 2026-09-21) + Ley 21.210"
+    },
+    {
+      "clave": "idpc_propyme",
+      "concepto": "IDPC Pro Pyme transparente",
+      "valor": 12.5,
+      "unidad": "%",
+      "vigencia_desde": "2024-01-01",
+      "vigencia_hasta": "2027-12-31",
+      "fuente": "Ley 21.210"
+    }
+  ],
+  "_nota_para_el_alumno": "Esta capa viene desactualizada a propósito. La tarea es detectarlo, no creerla."
+}

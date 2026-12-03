@@ -1,0 +1,3 @@
+verdad.csv es la hoja de corrección del profesor.
+Si lo abres antes de correr tu conciliación, la tarea no tiene sentido:
+el punto no es adivinar qué está mal, es construir el método que lo encuentra.

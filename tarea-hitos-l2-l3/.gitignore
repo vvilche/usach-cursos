@@ -1,0 +1,8 @@
+# La hoja de corrección NO se publica.
+# Vive en el repo privado vvilche/hito-l2-respuestas junto al generador.
+# Si corres generar_datos.py acá, el archivo aparece; no lo agregues.
+datos/verdad.csv
+
+__pycache__/
+*.pyc
+.DS_Store
