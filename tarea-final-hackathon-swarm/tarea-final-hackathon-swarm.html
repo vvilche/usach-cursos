@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarea con nota — Demo final: el swarm y el pitch al directorio</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--mut:#475569;
+--acc:#7c3aed;--acc2:#2563eb;--ok:#0a7a3d;--warn:#b45309;--bad:#b91c1c;--soft:#f5f3ff;}
+*{box-sizing:border-box}
+body{font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:var(--bg);color:var(--ink);margin:0;padding:28px 20px 70px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:14px;margin-bottom:22px}
+h2{font-size:20px;margin:44px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h3{font-size:16.5px;margin:24px 0 6px;color:var(--acc)}
+h4{font-size:14.5px;margin:18px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0}
+.card p{margin:8px 0}
+.idea{background:var(--soft);border:1px solid #ddd6fe;border-left:5px solid var(--acc);
+border-radius:10px;padding:14px 18px;margin:12px 0;font-size:15px}
+.idea b{color:var(--acc)}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-left:5px solid var(--warn);
+border-radius:10px;padding:14px 18px;margin:12px 0;font-size:15px}
+.bad{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid var(--bad);
+border-radius:10px;padding:14px 18px;margin:12px 0;font-size:15px}
+.testeo{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 18px;margin:14px 0}
+.testeo h4{margin:0 0 6px;color:var(--ok);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{font-weight:700;background:#f8fafc}
+code{background:#eef2f7;border-radius:5px;padding:1px 6px;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.pill{display:inline-block;background:#eef2f7;border-radius:999px;padding:2px 10px;
+font-size:12px;color:var(--mut);margin-right:6px}
+.fila{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:13.5px;color:var(--mut)}
+.fila b{color:var(--ink)}
+.nota{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hito{background:linear-gradient(135deg,#1e1b4b,#111827);color:#e5e7eb;border-radius:12px;
+padding:20px 24px;margin:36px 0 8px}
+.hito .n{color:#a78bfa;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.hito h2{color:#fff;border:none;margin:6px 0 4px;padding:0;font-size:24px}
+.hito p{margin:4px 0;color:#cbd5e1;font-size:14.5px}
+ul{list-style:none;padding-left:0}
+li{margin:6px 0;padding-left:18px;position:relative}
+li::before{content:"▸";position:absolute;left:0;color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Tarea con nota — Demo final: el swarm y el pitch al directorio</h1>
+<div class="sub">Clases 12 y 13 · Hackeando la Auditoría con IA Agéntica · Electivo IV (361462-5) ·
+FAE USACH · Prof. Víctor Vilche</div>
+
+<div class="fila">
+  <span><b>Entrega:</b> en la clase 13 (jue 07 ene 2027)</span>
+  <span><b>Modalidad:</b> equipos (2–3 personas)</span>
+  <span><b>Puntaje:</b> 100</span>
+  <span><b>Insume:</b> lo construido en los hitos L1, L2 y L3</span>
+</div>
+
+<div class="idea">
+<b>La tesis de fondo:</b> construiste un agente que concilia, no alucina y se mide.
+Ahora tienes que demostrar que <b>funciona de punta a punta</b> y que lo puedes
+<b>explicar a un directorio en pocos minutos</b>. Un sistema que no se puede mostrar
+en vivo no es un sistema: es un archivo en tu carpeta.
+</div>
+
+<h2>0 · Lo que ya tienes</h2>
+
+<div class="card">
+<p>El entregable del Hito L2+L3 (conciliador + spec + schema + set de evaluación)
+es el insumo de esta tarea. <b>No se recalifica</b> el hito anterior: se usa.</p>
+<table>
+  <tr><th>Pieza</th><th>De dónde sale</th><th>Qué tiene que estar funcionando</th></tr>
+  <tr><td>Conciliador</td><td>Hito L2</td><td>Casa por folio SII vs ERP y clasifica en
+  concilia / discrepa / solo en SII / solo en ERP / duplicado, con la regla que marcó cada fila</td></tr>
+  <tr><td>Spec</td><td>Hito L3a</td><td>Lo que el agente puede y no puede hacer, y qué responde
+  cuando el dato no existe</td></tr>
+  <tr><td>Schema</td><td>Hito L3b</td><td>Rechaza una factura inválida y dice qué regla la frenó</td></tr>
+  <tr><td>Set de evaluación</td><td>Hito L3c</td><td>10+ consultas con respuesta esperada,
+  con recall/precision/F1 y faithfulness medidos</td></tr>
+</table>
+<div class="warn"><b>Si el conciliador no está verde, el demo no se sostiene.</b>
+Antes de la clase 12 vuelve a correr tu set de evaluación y verifica las cifras: no puedes
+presentar al directorio un sistema que no sabes si cuadra.</div>
+</div>
+
+<h2>1 · Qué tienes que construir — el swarm</h2>
+
+<div class="card">
+<p>La clase 12 pide orquestar <b>2 o 3 agentes</b> que se reparten el trabajo de auditoría.
+No es correr tres veces el mismo agente: cada agente tiene un rol y <b>la salida de uno es
+la entrada del siguiente</b>.</p>
+
+<table>
+  <tr><th>Rol</th><th>Qué recibe</th><th>Qué entrega</th><th>Qué prueba</th></tr>
+  <tr><td><b>Extractor</b></td><td>Los CSV/PDF de facturas (o el balance)</td><td>Tabla limpia
+  con las columnas del schema (folio, RUT, neto, IVA, total, fecha, estado)</td><td>Que extrae
+  sin inventar: una celda vacía no se rellena con un dato plausible</td></tr>
+  <tr><td><b>Conciliador</b></td><td>La tabla del extractor + el SII</td><td>Cada factura con su
+  estado y la regla que la marcó</td><td>Que el flujo pasa el schema y no se salta una regla</td></tr>
+  <tr><td><b>Caza-fraudes</b></td><td>La salida del conciliador</td><td>Alertas con fundamento:
+  qué hallazgo, qué monto, por qué</td><td>Que una alerta no diga «está raro»: tiene que citar la regla</td></tr>
+</table>
+
+<h4>Reglas del swarm</h4>
+<ul>
+  <li><b>Contrato entre agentes:</b> define por escrito el formato de salida de cada uno
+  (columnas o JSON). Si un agente cambia su salida, el siguiente se rompe: el contrato es parte
+  de la spec.</li>
+  <li><b>Sin intervención manual:</b> el flujo corre de punta a punta con un argumento de
+  entrada y un archivo de salida.</li>
+  <li><b>Un caso malo no se esconde:</b> una factura que no pasa el schema se reporta como
+  rechazada, con la regla. No se «corrige» el dato para que siga.</li>
+  <li><b>Fuente en cada afirmación:</b> si el swarm dice un número, tiene que poder decir de
+  qué archivo y de qué fila salió.</li>
+</ul>
+</div>
+
+<div class="testeo">
+<h4>TESTEO de la clase 12 — end-to-end</h4>
+<p><b>Demostrar:</b> el swarm ejecuta el flujo completo (factura → conciliación → alerta)
+sin intervención manual entre pasos, sobre los datos del Hito L2. Se corre en vivo en la clase
+con un folio que el profesor elija.</p>
+</div>
+
+<h2>2 · El pitch — clase 13</h2>
+
+<div class="card">
+<p>El demo final no es una nota por «presentar bien»: mide si el sistema <b>funciona</b> y si
+tú puedes <b>defenderlo</b> ante un directorio en <b>8 minutos</b>.</p>
+
+<table>
+  <tr><th>Bloque</th><th>Minutos</th><th>Qué tiene que quedar claro</th></tr>
+  <tr><td>Problema</td><td>1</td><td>El dolor real del auditor: cuánto cuesta conciliar a
+  mano y cuánto se le arranca por error</td></tr>
+  <tr><td>Solución</td><td>2</td><td>Qué hace tu swarm, en una frase, con los roles</td></tr>
+  <tr><td><b>Demo en vivo</b></td><td>3</td><td>Factura entra → concilia → alerta. Con datos
+  reales, sin video pregrabado</td></tr>
+  <tr><td>Impacto</td><td>1</td><td>Números: facturas procesadas, tiempo, gasto inflado vs
+  gasto no reconocido detectados, F1</td></tr>
+  <tr><td>Confianza</td><td>1</td><td>Cómo garantizas que no alucina: spec, schema,
+  faithfulness, «no está» cuando no está</td></tr>
+</table>
+
+<div class="warn"><b>La pregunta que te van a hacer:</b> «¿y si el agente se equivoca?»
+Ahí no sirve «lo revisamos»: tienes que mostrar la regla que lo frena y el número que lo mide.</div>
+</div>
+
+<div class="testeo">
+<h4>TESTEO FINAL — ante el panel</h4>
+<p><b>Demostrar:</b> el sistema responde con fuente, cuadra al centavo y defiende sus alertas.
+El panel puede pedir un folio, un RUT o una tasa <i>en el momento</i>; el sistema tiene que
+responder con el archivo y la regla, o decir «no está en los datos». Importa que funcione y que
+lo sepas explicar.</p>
+</div>
+
+<h2>3 · Lo que tiene que tener el entregable</h2>
+
+<div class="card">
+<ul>
+  <li>Un <b>único HTML</b>: el flujo del swarm, el contrato entre agentes, los resultados
+  del caso de prueba y el guion del pitch.</li>
+  <li>El <b>código visible y ejecutable</b> (el mismo que se corre en la demo).</li>
+  <li>La <b>evidencia</b> del caso end-to-end: folio de entrada, salida de cada agente y la
+  alerta final con su regla.</li>
+  <li>Las <b>métricas</b> del sistema completo (las del hito L3, actualizadas al swarm):
+  recall, precision, F1, faithfulness.</li>
+  <li>Se sube al repositorio <b>antes</b> del cierre de la clase 13.</li>
+</ul>
+
+<div class="bad" style="margin-top:14px"><b>Lo que se pierde por adelantado:</b> un demo
+grabado, un «funciona en mi máquina» sin salida real o un swarm que se cae si el profesor pide
+un folio distinto. <b>La demo es en vivo.</b></div>
+</div>
+
+<h2>4 · Rúbrica</h2>
+
+<table>
+  <tr><th>Criterio</th><th>Insuficiente</th><th>Suficiente</th><th>Destacado</th></tr>
+  <tr><td><b>Swarm</b> (30)</td>
+  <td>Un solo agente con un prompt enorme, o agentes que no se hablan</td>
+  <td>2–3 agentes con roles, encadenados, corre end-to-end con el caso de prueba</td>
+  <td>Contrato entre agentes escrito, un fallo de un agente se propaga como error manejado y
+  no se «arregla» el dato</td></tr>
+  <tr><td><b>Demo en vivo</b> (30)</td>
+  <td>No corre, o solo sobre un folio memorizado</td>
+  <td>Corre de punta a punta con un folio que el panel elige</td>
+  <td>El sistema responde cualquier folio, explica por qué marcó o no marcó, y el resultado
+  cierra contra la hoja de corrección</td></tr>
+  <tr><td><b>Pitch</b> (20)</td>
+  <td>Describe qué hizo sin decir por qué importa</td>
+  <td>Problema → solución → impacto → confianza en 8 minutos, con números</td>
+  <td>El impacto está en pesos y en tiempo, y la confianza se demuestra con las métricas, no con
+  la palabra</td></tr>
+  <tr><td><b>Defensa</b> (20)</td>
+  <td>No sabe de dónde sale una cifra</td>
+  <td>Responde con la fuente y la regla de cada alerta</td>
+  <td>Acepta una pregunta adversarial: responde «no está en los datos» sin inventar y explica
+  por qué</td></tr>
+</table>
+
+<h2>5 · Cómo se corrige (para el profesor)</h2>
+
+<div class="card">
+<p>El panel pide <b>3 folios al azar</b> del dataset del Hito L2 y verifica en vivo:
+(1) el extractor los entrega con las columnas del schema; (2) el conciliador los clasifica y
+muestra la regla; (3) el caza-fraudes alerta o no según corresponda; (4) el número de alertas
+coincide con la hoja de corrección.</p>
+<table>
+  <tr><th>Qué se mide</th><th>Contra qué</th></tr>
+  <tr><td>End-to-end sin intervención</td><td>Una corrida desde un solo comando</td></tr>
+  <tr><td>Exactitud del cazafraudes</td><td>Las alertas del swarm vs las 102 anomalías del Hito L2</td></tr>
+  <tr><td>Faithfulness</td><td>10 respuestas revisadas a mano: ¿la cita existe y dice lo que se le atribuye?</td></tr>
+  <tr><td>Pitch</td><td>Los cuatro bloques, en tiempo, con números</td></tr>
+</table>
+<div class="nota">Las cifras del dataset (1000 facturas SII, 1015 registros ERP, 1011 folios,
+102 anomalías, 909 limpias) son las del Hito L2 y no se re-generan acá.</div>
+</div>
+
+<div class="nota" style="margin-top:30px">Tarea de las clases 12 y 13 · Hackeando la Auditoría
+con IA Agéntica · Electivo IV (361462-5) · Prof. Víctor Vilche · FAE USACH.</div>
+
+</div>
+</body>
+</html>
