@@ -68,13 +68,13 @@ def conciliar(sii, erp):
         s, es = S.get(folio), E.get(folio, [])
 
         if s and not es:
-            filas.append(dict(folio=folio, estado="solo en SII", campo="—",
+            filas.append(dict(folio=folio, estado="solo en SII", campo="existencia",
                               regla="R1 existencia: folio en SII sin asiento en ERP",
                               monto_sii=int(s["total"]), monto_erp=None,
                               impacto=int(s["total"]), tipo_impacto="gasto no reconocido"))
             continue
         if es and not s:
-            filas.append(dict(folio=folio, estado="solo en ERP", campo="—",
+            filas.append(dict(folio=folio, estado="solo en ERP", campo="existencia",
                               regla="R2 existencia: asiento en ERP sin factura en SII (documento fantasma)",
                               monto_sii=None, monto_erp=int(es[0]["total"]),
                               impacto=int(es[0]["total"]), tipo_impacto="gasto inflado"))
